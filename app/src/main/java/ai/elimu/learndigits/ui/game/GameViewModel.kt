@@ -16,9 +16,11 @@ import androidx.lifecycle.ViewModel
 import com.google.android.material.button.MaterialButton
 import ai.elimu.learndigits.R
 import ai.elimu.learndigits.databinding.FragmentGameBinding
+import ai.elimu.model.v2.enums.content.NumeracySkill
 import ai.elimu.model.v2.gson.content.NumberGson
 import android.content.Context
 import androidx.core.view.forEach
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
 import kotlin.random.Random
@@ -290,6 +292,17 @@ class GameViewModel(
                                 onContinueGame(fragmentGameBinding, language)
                             }
                         })
+                    AssessmentEventUtil.reportNumeracyAssessmentEvent(
+                        numeracySkill = NumeracySkill.NUMBER_IDENTIFICATION,
+                        masteryScore = 0f,
+                        timeSpentMs = timeSpentMs,
+                        additionalData = JSONObject().apply {
+                            put("number_values", JSONArray().apply { put(selectedSoundDigit) })
+                            put("number_selected", idTag)
+                        },
+                        context = context,
+                        analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
+                    )
                     AssessmentEventUtil.reportNumberAssessmentEvent(
                         numberGson = numberGson,
                         masteryScore = 0f,
@@ -308,10 +321,23 @@ class GameViewModel(
                             onContinueGame(fragmentGameBinding, language)
                         }
                     }
+                    AssessmentEventUtil.reportNumeracyAssessmentEvent(
+                        numeracySkill = NumeracySkill.NUMBER_IDENTIFICATION,
+                        masteryScore = 1f,
+                        timeSpentMs = timeSpentMs,
+                        additionalData = JSONObject().apply {
+                            put("number_values", JSONArray().apply { put(selectedSoundDigit) })
+                        },
+                        context = context,
+                        analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
+                    )
                     AssessmentEventUtil.reportNumberAssessmentEvent(
                         numberGson = numberGson,
                         masteryScore = 1f,
                         timeSpentMs = timeSpentMs,
+                        additionalData = JSONObject().apply {
+                            put("numberSelected", idTag)
+                        },
                         context = context,
                         analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
                     )
