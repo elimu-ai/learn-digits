@@ -14,7 +14,7 @@ android {
         minSdk 29
         targetSdk 36
         versionCode 1000012
-        versionName "1.0.12-SNAPSHOT"
+        versionName "1.0.12"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
