@@ -303,16 +303,6 @@ class GameViewModel(
                         context = context,
                         analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
                     )
-                    AssessmentEventUtil.reportNumberAssessmentEvent(
-                        numberGson = numberGson,
-                        masteryScore = 0f,
-                        timeSpentMs = timeSpentMs,
-                        additionalData = JSONObject().apply {
-                            put("numberSelected", idTag)
-                        },
-                        context = context,
-                        analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
-                    )
                 } else {
                     playPlantAnimation(fragmentGameBinding, 1f) { progress ->
                         if (progress == 1f) {
@@ -327,16 +317,6 @@ class GameViewModel(
                         timeSpentMs = timeSpentMs,
                         additionalData = JSONObject().apply {
                             put("number_values", JSONArray().apply { put(selectedSoundDigit) })
-                        },
-                        context = context,
-                        analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
-                    )
-                    AssessmentEventUtil.reportNumberAssessmentEvent(
-                        numberGson = numberGson,
-                        masteryScore = 1f,
-                        timeSpentMs = timeSpentMs,
-                        additionalData = JSONObject().apply {
-                            put("numberSelected", idTag)
                         },
                         context = context,
                         analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
